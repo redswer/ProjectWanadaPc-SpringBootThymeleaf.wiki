@@ -1,38 +1,71 @@
 # 📌 Index
- - header, main, footer 로 구성 (header 와 footer 는 util 폴더에 따로 작성 후 th:include 로 삽입)
- - header 부분에는
- - 카카오 주소 api 를 연동하여 주소를 입력하거나 체크 박스를 선택하여 주소 입력 부분을 숨길 수 있도록 함
- - 약관 안내 페이지는 modal 창으로 나타나도록 하고 동의 버튼을 누르면 자동으로 체크박스가 선택되도록 함
- - 필수 동의 약관 선택을 해제하면 경고창이 나타나도록 함
+ - header, main, footer 로 구성 (header 와 footer 는 util 폴더에 따로 작성 후 th:replace 로 삽입)
+ - 비 로그인 시 로그인, 회원가입 / 로그인 시 아이디, 로그아웃, 마이 페이지 표시
+ - DB의 category 에 맞는 Pc 상세 페이지로 연결되는 이미지 슬라이드 (5초 후 넘김)
+ - 이미지와 동일한 category 의 Pc 리스트를 성능별로 4개까지 표시
+ - 커뮤니티의 최신 글 8개까지 표시
 
 ### 💻 code
 <details>
-<summary>아이디 중복 체크 (JoinMembership.jsx)</summary>
+<summary>Header (Util/header.html)</summary>
 
-```javascript
-    // ** 아이디 중복 체크
-    const idDupCheck = (e) => {
-        e.preventDefault();
-
-        if (document.getElementById('email_name').value !== '' && document.getElementById('email_domain').value !== '') {
-            axios({
-                url: "/user/idDupCheck",
-                method: 'post',
-                headers: { 'Content-Type': 'application/json' },
-                data: {
-                    id: id
-                }
-            }).then((res) => {
-                setEmailError(res.data);
-                setEmailValid(true);
-            }).catch((err) => {
-                setEmailValid(false);
-                setEmailError(err.response.data);
-            });
-        } else {
-            setEmailError('유효한 이메일 형식이 아닙니다.');
-        }
-    }
+```html
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>header</title>
+    <script type="text/javascript" src="/Script/script"></script>
+</head>
+<body>
+    <div class="header_body" th:fragment="header">
+        <div class="header_all">
+            <th:block th:replace="Util/main_logo :: main_logo"></th:block>
+            <div class="header_search_bar">
+                <form name="search_bar" action="/search" method="get">
+                    <div class="search_container">
+                        <input name="text" placeholder="검색어를 입력하세요.">
+                        <button type="button" th:onclick="search_button()">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-search" viewBox="0 0 16 16">
+                                <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0"/>
+                            </svg>
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="header_link">
+            	<div th:if="${session.user != null}">
+            		<span class="userInfo" th:text="${session.user.userName + ' 님'}"></span>
+            	</div>
+                <div th:if="${session.user == null}">
+                    <a th:href="@{/userLoginPage}">로그인</a>
+                    <a th:href="@{/userInsertPage}">회원가입</a>
+                </div>
+                <div th:if="${session.user != null}">
+                    <a th:href="@{/user_logout}">로그아웃</a>
+                    <a th:href="@{/userMyPage}">마이 페이지</a>
+                </div>
+            </div>
+        </div>
+        <div>
+            <ul class="header_navigation">
+                <li><a th:href="@{/etcPC(category='home')}">조립 PC</a></li>
+                <li><a th:href="@{/Product/Product_main}">PC 부품</a></li>
+                <li><a th:href="@{/Product/Product_CPU}">CPU</a></li>
+                <li><a th:href="@{/Product/Product_MB}">메인보드</a></li>
+                <li><a th:href="@{/Product/Product_GPU}">그래픽카드</a></li>
+                <li><a th:href="@{/Product/Product_RAM}">램</a></li>
+                <li><a th:href="@{/Product/Product_SSD}">SSD</a></li>
+                <li><a th:href="@{/Product/Product_COOLER}">쿨러/튜닝</a></li>
+                <li><a th:href="@{/Product/Product_HDD}">HDD</a></li>
+                <li><a th:href="@{/Product/Product_CASE}">케이스</a></li>
+                <li><a th:href="@{/Product/Product_POWER}">파워</a></li>
+                <li><a th:href="@{/boardList}">커뮤니티</a></li>
+            </ul>
+        </div>
+    </div>
+</body>
+</html>
 ```
 
 </details>
