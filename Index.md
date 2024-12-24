@@ -1,6 +1,6 @@
 # 📌 Index
- - header, main, footer 로 구성 (header 와 footer 는 util 폴더에 따로 작성 후 include 로 삽입)
- - header 부분에는 
+ - header, main, footer 로 구성 (header 와 footer 는 util 폴더에 따로 작성 후 th:include 로 삽입)
+ - header 부분에는
  - 카카오 주소 api 를 연동하여 주소를 입력하거나 체크 박스를 선택하여 주소 입력 부분을 숨길 수 있도록 함
  - 약관 안내 페이지는 modal 창으로 나타나도록 하고 동의 버튼을 누르면 자동으로 체크박스가 선택되도록 함
  - 필수 동의 약관 선택을 해제하면 경고창이 나타나도록 함
