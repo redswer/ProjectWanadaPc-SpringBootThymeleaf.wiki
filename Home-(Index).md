@@ -258,3 +258,5 @@ public class IndexController {
 ![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/index/index_4.png)
 
 </details>
+
+로그인 시 헤더 이미지/테이블
