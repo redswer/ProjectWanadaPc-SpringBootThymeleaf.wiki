@@ -3,11 +3,11 @@
  - parameter 의 category 값에 맞는 섹션 표시
 
    (jsp 프로젝트에서는 하나의 페이지로 작성했지만, thymeleaf 프로젝트에서는 javascript 에서 category 값을 받는 표현식에서 문제가 생겨 임시로 category 별로 페이지 작성 (추후 수정))
- - 마찬가지로 category 에 맞는 Pc 리스트 표시
+ - category 에 맞는 Pc 리스트 표시
 
 ### 💻 code
 <details>
-<summary>PC 상세 페이지 (Util/etcPc.html)</summary>
+<summary>PC 상세 페이지 (Util/etcPC_home.html)</summary>
 
 ```html
 <!DOCTYPE html>
@@ -347,182 +347,13 @@
 
 </details>
 
-<details>
-<summary>이미지 슬라이드</summary>
-
-```html
-<section class="main_banner">
-    <div class="banner_images">
-	<th:block th:each="i, status : ${indexBannerList}">
-	    <div class="banner_item" th:style="${status.index == 0 ? 'display: block' : 'display: none'}">
-		<a th:href="@{${i.page_link}(category=${i.category})}">
-		    <img th:src="@{'/Image/' + ${i.index_image}}" />
-		</a>
-                <div class="image-counter" th:text="${status.index + 1} + ' / ' + ${#lists.size(indexBannerList)}"></div>
-	    </div>
-	</th:block>
-    </div>
-    <div class="arrow left" onclick="prevImage()">&#10094;</div>
-    <div class="arrow right" onclick="nextImage()">&#10095;</div>
-</section>
-<script>
-    let currentIndex = 0;
-    const items = document.querySelectorAll('.banner_item');
-    
-    function showImage(index) {
-        items.forEach((item, i) => {
-            item.style.display = (i === index) ? 'block' : 'none';
-        });
-    }
-
-    function nextImage() {
-        currentIndex = (currentIndex + 1) % items.length;
-        showImage(currentIndex);
-    }
-
-    function prevImage() {
-        currentIndex = (currentIndex - 1 + items.length) % items.length;
-        showImage(currentIndex);
-    }
-
-    setInterval(nextImage, 3000);
-</script>
-```
-
-</details>
-
-<details>
-<summary>Pc 리스트</summary>
-
-```html
-<th:block th:each="i : ${indexGamePcList}">
-    <div class="game_pc_contents">
-	<a th:href="@{/gamePC(category=${i.category})}" class="index_pc_image">
-	    <img th:src="@{/Image/{image}(image=${i.image})}" />
-	    <span class="index_game_pc_main_txt" th:text="${i.subject}"></span>
-	    <span class="index_game_pc_sub_txt" th:text="${i.information}"></span>
-	</a>
-    </div>
-</th:block>
-```
-
-</details>
-
-<details>
-<summary>index (IndexController.java)</summary>
-
-```java
-package com.wanada.controller;
-
-@Controller
-public class IndexController {
-	@Autowired
-	private IndexService service;
-	
-	@RequestMapping({"/", "/index"})
-	public String index(Model model) {
-		List<IndexBannerDTO> list = service.indexBannerList();
-		List<IndexGamePcDTO> list2 = service.indexGamePcList();
-		List<RecommandPcDTO> list3 = service.recommandPcGameList();
-		List<RecommandPcDTO> list4 = service.recommandPcPartsList();
-		
-		List<PcDTO> intelPcList = new ArrayList<>();
-		List<PcDTO> rtxPcList = new ArrayList<>();
-		List<PcDTO> ryzenPcList = new ArrayList<>();
-		List<PcDTO> battleGroundPcList = new ArrayList<>();
-		List<PcDTO> LeagueOfLegendPcList = new ArrayList<>();
-		
-		for (int i = 0; i < list4.size(); i++) {
-			String category = list4.get(i).getCategory();
-			
-			switch (category) {
-				case "intel":
-					intelPcList = service.indexPcList(category);
-//					for (int j = 0; j < intelPcList.size(); j++) {
-//						String[] a = intelPcList.get(j).getProduct_name().split("/");
-//						intelPcList.get(j).setProduct_name(a[0]);
-//					}
-					break;
-				case "rtx":
-					rtxPcList = service.indexPcList(category);
-					break;
-				case "ryzen":
-					ryzenPcList = service.indexPcList(category);
-					break;
-			}
-		}
-		
-		for (int i = 0; i < list3.size(); i++) {
-			String category = list3.get(i).getCategory();
-			
-			switch (category) {
-				case "battleGround":
-					battleGroundPcList = service.indexPcList(category);
-					break;
-				case "leagueOfLegend":
-					LeagueOfLegendPcList = service.indexPcList(category);
-					break;
-			}
-		}
-		
-		List<BoardDTO> blist = service.indexBoardList();
-		
-		for (int i = 0; i < blist.size(); i++) {
-			if (blist.get(i).getTheme().length() >= 10) {
-				blist.get(i).setTheme(blist.get(i).getTheme().substring(0, 10) + "...");
-			}
-			
-			if (blist.get(i).getContent().length() >= 25) {
-				blist.get(i).setContent(blist.get(i).getContent().substring(0, 25) + "...");
-			}
-		}
-		
-		List<BoardDTO> list5 = blist.subList(0, 4);
-		List<BoardDTO> list6 = blist.subList(4, 8);
-		
-		
-		model.addAttribute("indexBannerList", list);
-		model.addAttribute("indexGamePcList", list2);
-		model.addAttribute("recommandPcGameList", list3);
-		model.addAttribute("recommandPcPartsList", list4);
-		model.addAttribute("indexBoardList_1", list5);
-		model.addAttribute("indexBoardList_2", list6);
-		model.addAttribute("intelPcList", intelPcList);
-		model.addAttribute("rtxPcList", rtxPcList);
-		model.addAttribute("ryzenPcList", ryzenPcList);
-		model.addAttribute("battleGroundPcList", battleGroundPcList);
-		model.addAttribute("leagueOfLegendPcList", LeagueOfLegendPcList);
-		
-		return "index";
-	}
-}
-```
-
-</details>
-
 ### 📷 Views
-<details>
-<summary>header</summary>
 
-![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/index/header.png)
+<details>
+<summary>추천 pc 리스트</summary>
+
+![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/index/pc_detail_pc_list.png)
 
 </details>
 
-<details>
-<summary>footer</summary>
-
-![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/index/footer.png)
-
-</details>
-
-<details>
-<summary>index</summary>
-
-![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/index/index_1.png)
-![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/index/index-2.png)
-![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/index/index_3.png)
-![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/index/index_4.png)
-
-</details>
-
-로그인 시 헤더 이미지/테이블 추가
+섹션 별 이미지 추가
