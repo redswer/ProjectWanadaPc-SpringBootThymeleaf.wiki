@@ -241,3 +241,10 @@ public class IndexController {
 ![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/index/header.png)
 
 </details>
+
+<details>
+<summary>footer</summary>
+
+![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/index/footer.png)
+
+</details>
