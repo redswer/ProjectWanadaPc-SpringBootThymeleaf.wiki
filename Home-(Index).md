@@ -71,201 +71,56 @@
 </details>
 
 <details>
-<summary>유효성 검사 (JoinMembership.jsx)</summary>
+<summary>header, footer 삽입 (index.html)</summary>
 
-```javascript
-    const [emailName, setEmailName] = useState('');
-    const [emailDomain, setEmailDomain] = useState('');
-    const [password, setPassword] = useState('');
-    const [passwordCheck, setPasswordCheck] = useState('');
-    const [name, setName] = useState('');
-    const [phone_number, setPhone_number] = useState('');
-
-    const [emailError, setEmailError] = useState('');
-    const [passwordError, setPasswordError] = useState('');
-    const [passwordCheckError, setPasswordCheckError] = useState('');
-    const [nameError, setNameError] = useState('');
-    const [phone_numberError, setPhone_numberError] = useState('');
-
-    const [emailValid, setEmailValid] = useState(false);
-    const [passwordValid, setPasswordValid] = useState(false);
-    const [passwordCheckValid, setPasswordCheckValid] = useState(false);
-    const [phone_numberValid, setPhone_numberValid] = useState(false);
-    const [nameValid, setNameValid] = useState(false);
-
-    const passwordRegex = /[!@#$%^&*(),.?":{}|<>]/;
-    const nameRegex = /^[가-힣a-zA-Z]*$/;
-    const phoneNumberRegex = /^010\d{7,8}$/;
-
-    const handleEmailDomainChange = (event) => {
-        const selectedDomain = event.target.value;
-        setEmailDomain(selectedDomain);
-
-        // "직접입력"이 아닌 경우에만 값을 설정
-        if (selectedDomain === '직접입력') {
-            setEmailDomain('');
-        } else {
-            setEmailDomain(selectedDomain);
-        }
-    };
-
-    const validateEmail = () => {
-        setEmailValid(false);
-        if (!emailDomain.includes('.') || emailName === '') {
-            setEmailError('유효한 이메일 형식이 아닙니다.');
-        } else {
-            setEmailError('아이디 중복을 체크해주세요');
-        }
-    }
-    const validatePassword = () => {
-        if (password.length < 7 || password.length > 15) {
-            setPasswordError('비밀번호는 7자 이상, 15자 이하여야 합니다.');
-            setPasswordValid(false);
-        } else if (!passwordRegex.test(password)) {
-            setPasswordError('비밀번호에는 특수문자가 하나 이상 포함되어야 합니다.');
-            setPasswordValid(false);
-        } else {
-            setPasswordError('');
-            setPasswordValid(true);
-        }
-    }
-    const validatePasswordCheck = () => {
-        if (password !== passwordCheck) {
-            setPasswordCheckError('비밀번호가 일치하지 않습니다.');
-            setPasswordCheckValid(false);
-        } else {
-            setPasswordCheckError('');
-            setPasswordCheckValid(true);
-        }
-    }
-    const validateName = () => {
-        if (name.length < 2 || !nameRegex.test(name)) {
-            setNameError('유효한 이름이 아닙니다.');
-            setNameValid(false);
-        } else {
-            setNameError('');
-            setNameValid(true);
-        }
-    }
-    const validatePhone_number = () => {
-        if (!phoneNumberRegex.test(phone_number)) {
-            setPhone_numberError('유효한 전화번호 형식이 아닙니다.');
-            setPhone_numberValid(false);
-        } else {
-            setPhone_numberError('');
-            setPhone_numberValid(true);
-        }
-    }
+```html
+<th:block th:replace="Util/header :: header"></th:block>
+<th:block th:replace="Util/side_bar :: side_bar"></th:block>
+<th:block th:replace="Util/footer :: footer"></th:block>
 ```
 
 </details>
 
 <details>
-<summary>주소 검색 (카카오 주소검색 api 활용)(SearchAddress.jsx)</summary>
+<summary>이미지 슬라이드 (index.html)</summary>
 
-```javascript
-import * as React from 'react-daum-postcode';
-import DaumPostcode from 'react-daum-postcode';
-import './SearchAddress.css';
-import { useState } from 'react';
+```html
+<section class="main_banner">
+    <div class="banner_images">
+	<th:block th:each="i, status : ${indexBannerList}">
+	    <div class="banner_item" th:style="${status.index == 0 ? 'display: block' : 'display: none'}">
+		<a th:href="@{${i.page_link}(category=${i.category})}">
+		    <img th:src="@{'/Image/' + ${i.index_image}}" />
+		</a>
+                <div class="image-counter" th:text="${status.index + 1} + ' / ' + ${#lists.size(indexBannerList)}"></div>
+	    </div>
+	</th:block>
+    </div>
+    <div class="arrow left" onclick="prevImage()">&#10094;</div>
+    <div class="arrow right" onclick="nextImage()">&#10095;</div>
+</section>
+<script>
+    let currentIndex = 0;
+    const items = document.querySelectorAll('.banner_item');
+    
+    function showImage(index) {
+        items.forEach((item, i) => {
+            item.style.display = (i === index) ? 'block' : 'none';
+        });
+    }
 
-function SearchAddress({ onAddress_zip, onAddress, onAddress_detail }) {
-    const [address_zip, setAddress_zip] = useState('');
-    const [address, setAddress] = useState('');
-    const [address_detail, setAddress_detail] = useState('');
-    const [showAddressSearch, setShowAddressSearch] = useState(false);
+    function nextImage() {
+        currentIndex = (currentIndex + 1) % items.length;
+        showImage(currentIndex);
+    }
 
-    const handleComplete = (data) => {
-        let selectedAddress = data.userSelectedType === 'R' ? data.roadAddress : data.jibunAddress;
+    function prevImage() {
+        currentIndex = (currentIndex - 1 + items.length) % items.length;
+        showImage(currentIndex);
+    }
 
-        if (data.userSelectedType === 'R') {
-            let detailAddr = '';
-
-            if (data.bname !== '' && /[동|로|가]$/g.test(data.bname)) {
-                detailAddr += data.bname;
-            }
-            if (data.buildingName !== '' && data.apartment === 'Y') {
-                detailAddr += detailAddr !== '' ? `, ${data.buildingName}` : data.buildingName;
-            }
-            if (detailAddr !== '') {
-                detailAddr = ` (${detailAddr})`;
-            }
-
-            setAddress_detail(detailAddr);
-        } else {
-            setAddress_detail('');
-        }
-
-        setAddress_zip(data.zonecode);
-        setAddress(selectedAddress);
-        document.getElementById('sample6_postcode').value = data.zonecode;
-        document.getElementById('sample6_address').value = selectedAddress;
-        setShowAddressSearch(false);
-
-        onAddress_zip(data.zonecode);
-        onAddress(selectedAddress);
-    };
-
-    const resetAddress = () => {
-        setAddress_zip('');
-        setAddress('');
-        setAddress_detail('');
-    };
-
-    return (
-        <div className='SearchAddress'>
-            <div className='search_address_btn_container'>
-                <button type="button" onClick={() => setShowAddressSearch(true)} className='SearchAddress_btn'>
-                    주소 검색
-                </button>
-                <button type="button" onClick={resetAddress} className='SearchAddress_btn'>
-                    주소 초기화
-                </button>
-            </div>
-            {showAddressSearch && (
-                <div className='DaumPostcode'>
-                    <DaumPostcode onComplete={handleComplete}></DaumPostcode>
-                </div>
-            )}
-            <div>
-                <input
-                    type="text"
-                    id="sample6_postcode"
-                    name='address_zip'
-                    placeholder="우편번호"
-                    value={address_zip}
-                    onChange={(e) => onAddress_zip(e.target.value)}
-                    readOnly
-                />
-                <br />
-                <input
-                    type="text"
-                    id="sample6_address"
-                    name='address'
-                    placeholder="주소"
-                    value={address}
-                    onChange={(e) => onAddress(e.target.value)}
-                    readOnly
-                />
-                <br />
-                <input
-                    type="text"
-                    id="sample6_detailAddress"
-                    name='address_detail'
-                    placeholder="상세주소"
-                    autoComplete='off'
-                    value={address_detail}
-                    onChange={(e) => {
-                        setAddress_detail(e.target.value);
-                        onAddress_detail(e.target.value);
-                    }}
-                />
-            </div>
-        </div>
-    );
-}
-
-export default SearchAddress;
+    setInterval(nextImage, 3000);
+</script>
 ```
 
 </details>
