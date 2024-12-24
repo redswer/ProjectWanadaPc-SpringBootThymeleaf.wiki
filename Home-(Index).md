@@ -248,3 +248,18 @@ public class IndexController {
 ![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/index/footer.png)
 
 </details>
+
+<details>
+<summary>index (게임용 PC)</summary>
+
+![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/index/index_1.png)
+
+</details>
+
+<details>
+<summary>index (추천 PC)</summary>
+
+![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/index/index_2.png)
+![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/index/index_3.png)
+
+</details>
