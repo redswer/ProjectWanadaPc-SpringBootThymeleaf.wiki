@@ -259,4 +259,4 @@ public class IndexController {
 
 </details>
 
-로그인 시 헤더 이미지/테이블
+로그인 시 헤더 이미지/테이블 추가
