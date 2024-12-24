@@ -126,49 +126,18 @@
 </details>
 
 <details>
-<summary>UserController.java</summary>
+<summary>Pc 리스트</summary>
 
-```java
-	// ** 회원가입
-	
-	@PostMapping("join")
-	public ResponseEntity<String> join(@RequestBody User request) {
-		
-		request.setPassword(passwordEncoder.encode(request.getPassword()));
-		
-		if (!request.getAddress_zip().equals("") && !request.getAddress().equals("") && !request.getAddress_detail().equals("")) {
-			Delivery_address delivery = new Delivery_address();
-			delivery.setUser_id(request.getId());
-			delivery.setName(request.getName());
-			delivery.setAddress_zip(request.getAddress_zip());
-			delivery.setAddress(request.getAddress());
-			delivery.setAddress_detail(request.getAddress_detail());
-			delivery.setAddress_as("기본 배송지");
-			delivery.setBasic_address(true);
-			delivery.setPhone_number(request.getPhone_number());
-			
-			dservice.register(delivery);
-		}
-		
-		if (service.selectOne(request.getId()) == null) {
-			service.register(request);
-			return new ResponseEntity<>("회원가입 완료", HttpStatus.OK);
-		} else {
-			return new ResponseEntity<>("이미 존재하는 아이디입니다.", HttpStatus.UNAUTHORIZED);
-		}
-	}
-	
-	// ** 아이디 중복 체크
-	@PostMapping("/idDupCheck")
-	public ResponseEntity<String> idDupCheck(@RequestBody User request) {
-		User check = service.selectOne(request.getId());
-		
-		if (check != null) {
-			return new ResponseEntity<> ("중복 아이디입니다.", HttpStatus.BAD_GATEWAY);
-		} else {
-			return new ResponseEntity<> ("사용 가능한 아이디입니다.", HttpStatus.OK);
-		}
-	}
+```html
+<th:block th:each="i : ${indexGamePcList}">
+    <div class="game_pc_contents">
+	<a th:href="@{/gamePC(category=${i.category})}" class="index_pc_image">
+	    <img th:src="@{/Image/{image}(image=${i.image})}" />
+	    <span class="index_game_pc_main_txt" th:text="${i.subject}"></span>
+	    <span class="index_game_pc_sub_txt" th:text="${i.information}"></span>
+	</a>
+    </div>
+</th:block>
 ```
 
 </details>
