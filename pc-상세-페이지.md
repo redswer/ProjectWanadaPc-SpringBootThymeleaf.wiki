@@ -1,4 +1,5 @@
 # 📌 pc 상세 페이지
+ - index 페이지의 pc 나 pc 리스트 페이지의 pc 를 클릭해 이동
  - header, main, footer 로 구성 (header 와 footer 는 util 폴더에 따로 작성 후 th:replace 로 삽입)
  - pc 테이블의 product_id 를 parameter 로 전달받아 각각의 상품 테이블에서 맞는 정보를 가져와 표시
  - 상세정보 버튼을 클릭하여 상품(pc 부품)들의 자세한 정보 표시 및 숨기기 가능
