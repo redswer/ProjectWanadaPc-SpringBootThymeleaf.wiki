@@ -215,10 +215,9 @@
 </details>
 
 <details>
-<summary>카테고리 별 pc (사무용)</summary>
+<summary>게임용 pc 선택 시</summary>
 
-![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/pc/etcPC_office.png)
-![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/pc/etcPC_office_2.png)
+![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/pc/game.png)
 
 </details>
 
