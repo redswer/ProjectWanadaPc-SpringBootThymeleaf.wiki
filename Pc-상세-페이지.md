@@ -1,6 +1,6 @@
 # 📌 Pc 상세 페이지
  - header, main, footer 로 구성 (header 와 footer 는 util 폴더에 따로 작성 후 th:replace 로 삽입)
- - parameter 의 category 값에 맞는 섹션 표시
+ - 테이블의 category 값을 parameter로 전달받아 category 값에 맞는 섹션(이미지, pc 리스트) 표시
 
    (jsp 프로젝트에서는 하나의 페이지로 작성했지만, thymeleaf 프로젝트에서는 javascript 에서 category 값을 받는 표현식에서 문제가 생겨 임시로 category 별로 페이지 작성 (추후 수정))
  - category 에 맞는 Pc 리스트 표시
