@@ -200,10 +200,16 @@
 ### 📷 Views
 
 <details>
+<summary>카테고리 별 pc</summary>
+
+![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/pc/etcPc_home.png)
+![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/pc/etcPc_home_2.png)
+
+</details>
+
+<details>
 <summary>추천 pc 리스트</summary>
 
 ![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/index/pc_detail_pc_list.png)
 
 </details>
-
-섹션 별 이미지 추가
