@@ -1,6 +1,6 @@
 # 📌 Index
  - header, main, footer 로 구성 (header 와 footer 는 util 폴더에 따로 작성 후 th:replace 로 삽입)
- - 비 로그인 시 로그인, 회원가입 / 로그인 시 아이디, 로그아웃, 마이 페이지 표시
+ - 로그인 시 session 을 생성하여 session 의 유무에 따라 헤더의 메뉴가 변경됨
  - DB의 category 에 맞는 Pc 상세 페이지로 연결되는 이미지 슬라이드 (5초 후 넘김)
  - 이미지와 동일한 category 의 Pc 리스트를 성능별로 4개까지 표시
  - 커뮤니티의 최신 글 8개까지 표시
