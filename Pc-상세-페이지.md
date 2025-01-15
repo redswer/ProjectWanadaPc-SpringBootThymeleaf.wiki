@@ -202,8 +202,8 @@
 <details>
 <summary>카테고리 별 pc</summary>
 
-![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/pc/etcPc_home.png)
-![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/pc/etcPc_home_2.png)
+![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/pc/etcPC_home.png)
+![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/pc/etcPC_home_2.png)
 
 </details>
 
