@@ -1,4 +1,4 @@
-# 📌 Pc 상세 페이지
+# 📌 카테고리 별 pc 리스트
  - header, main, footer 로 구성 (header 와 footer 는 util 폴더에 따로 작성 후 th:replace 로 삽입)
  - 테이블의 category 값을 parameter로 전달받아 category 값에 맞는 섹션(이미지, pc 리스트) 표시
 
