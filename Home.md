@@ -243,6 +243,13 @@ public class IndexController {
 </details>
 
 <details>
+<summary>header (로그인 시)</summary>
+
+![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/index/header_login.png)
+
+</details>
+
+<details>
 <summary>footer</summary>
 
 ![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/index/footer.png)
