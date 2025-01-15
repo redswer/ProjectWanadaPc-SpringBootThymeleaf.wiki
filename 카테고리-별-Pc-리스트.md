@@ -217,7 +217,7 @@
 <details>
 <summary>게임용 pc 선택 시</summary>
 
-![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/pc/game.png)
+![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/pc/gamePC.png)
 
 </details>
 
