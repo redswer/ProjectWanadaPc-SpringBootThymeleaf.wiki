@@ -208,7 +208,7 @@
 </details>
 
 <details>
-<summary>カテゴリー別PC（home）</summary>
+<summary>カテゴリー別PC（etcPcの下位のカテゴリーとgamePc）</summary>
 
 ![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/pc/etcPC_home.png)
 ![필수 입력](https://github.com/redswer/ProjectWanadaPc-SpringBootThymeleaf/blob/main/views/pc/etcPC_home_2.png)
