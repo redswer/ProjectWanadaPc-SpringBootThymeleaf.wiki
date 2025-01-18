@@ -1,4 +1,4 @@
-# 📌 PCリストページ
+# 📌 カテゴリー別PCリスト
  - indexページのイメージ　スライドやPCメニューをクリックして移動
  - DBのテーブルのcategoryをparameterで伝達してもらってcategoryに合うsection（イメージとPCのリスト）を表示
 
